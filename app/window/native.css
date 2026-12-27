@@ -1,0 +1,48 @@
+/* What Firefox draws in popups of its own: right-click menus, lists, questions from sites, name labels.
+   All become the kit's menus: the desktop blurs behind them, we only lay the tint. */
+menupopup, panel:not(.porcelain-popup), tooltip {
+  --panel-background-color: var(--color-menu-tint) !important; --panel-text-color: var(--color-text) !important; --panel-border-color: transparent !important; --panel-border-radius: var(--radius-card) !important;
+  --panel-padding: var(--menu-padding) 0 !important; --panel-box-shadow: inset 0 0 0 1px var(--color-menu-edge) !important; --panel-box-shadow-margin: 0px !important; --panel-separator-color: var(--color-line) !important;
+  appearance: none !important; background: transparent !important; border: 0 !important; color: var(--color-text) !important; font: 400 var(--font-interface) "Red Hat Display" !important;
+  &::part(content) { border: 0 !important; }
+}
+/* Popups that stay when something else is clicked are, for the desktop, part of the window: no blur, so solid. */
+:root[data-solid] :is(menupopup, panel:not(.porcelain-popup)), #notification-popup, tooltip { --panel-background-color: var(--color-solid) !important; }
+menupopup { min-width: 180px; }
+menuitem, menu, menucaption { appearance: none !important; min-height: 33px !important; padding: 0 var(--menu-inset) !important; margin: 0 !important; border-radius: 0 !important; background: none !important; color: inherit !important; font: inherit !important; }
+:is(menuitem, menu)[disabled="true"] { opacity: var(--control-disabled); }
+:is(menuitem, menu)[_moz-menuactive]:not([disabled="true"]) { text-shadow: 0 0 8px var(--glow), 0 0 4px var(--glow); }
+menuseparator { appearance: none !important; margin: 6px var(--menu-separator-inset) !important; padding: 0 !important; &::before { border-top: 1px solid var(--color-line) !important; } }
+.menu-accel, .menu-highlightable-text { margin: 0 !important; } .menu-accel { color: var(--color-menu-secondary-text, var(--color-secondary-text)); font-size: var(--font-small); padding-inline-start: 24px; } .menu-text { padding: 0 !important; margin: 0 !important; }
+tooltip { --panel-padding: 6px 12px !important; font-size: var(--font-small) !important; max-width: 420px; } .places-tooltip-uri { color: var(--color-secondary-text) !important; } .tooltip-label { margin: 0 !important; }
+
+/* Questions: may this site use the camera, shall the password be saved */
+#notification-popup { --panel-padding: 0px !important; --popup-notification-body-width: 252px !important; --icon-size: 0px; }
+popupnotification { font: inherit !important; } .popup-notification-icon, .popup-notification-closebutton, .popup-notification-learnmore-link, .popup-notification-origin, .popup-notification-hint-text:empty { display: none !important; }
+.popup-notification-body-container { padding: 18px 18px 0 !important; } .popup-notification-body { width: 252px !important; }
+.popup-notification-description { margin: 0 !important; font-weight: 500; line-height: 1.4; } .popup-notification-description-name { display: block !important; font-weight: 400 !important; font-size: var(--font-small); color: var(--color-menu-secondary-text, var(--color-secondary-text)); margin-top: 3px; word-break: break-all; } .popup-notification-description-name:empty { display: none !important; }
+.popup-notification-warning, .popup-notification-hint-text { font-size: var(--font-small) !important; margin: 9px 0 0 !important; }
+.popup-notification-bottom-content { position: absolute; left: 18px; bottom: 21px; z-index: 1; margin: 0 !important; padding: 0 !important; } popupnotification { position: relative; } #webRTC-preview-section { display: none !important; }
+popupnotificationcontent { margin-top: 12px !important; } popupnotificationcontent > label { display: none !important; }
+.webRTC-selectDevice-selector-container { display: flex !important; align-items: center; gap: 12px; min-height: 36px; margin: 0 !important; padding: 0 !important; } .webRTC-selectDevice-icon { width: 16px !important; height: 16px !important; margin: 0 !important; -moz-context-properties: fill, fill-opacity; fill: var(--color-secondary-text) !important; }
+#webRTC-selectCamera-icon { list-style-image: url(chrome://porcelain-shared/content/icons/video.svg) !important; } #webRTC-selectMicrophone-icon { list-style-image: url(chrome://porcelain-shared/content/icons/mic.svg) !important; } #webRTC-selectSpeaker-icon { list-style-image: url(chrome://porcelain-shared/content/icons/volume-2.svg) !important; }
+.webRTC-selectDevice-label { margin: 0 !important; }
+menulist { appearance: none !important; flex: 1; min-height: 30px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; outline: 0 !important; background: none !important; color: inherit !important; font: inherit !important; &::part(dropmarker) { appearance: none; width: 14px; height: 14px; content: url(chrome://porcelain-shared/content/icons/chevron-down.svg); -moz-context-properties: fill, fill-opacity; fill: var(--color-secondary-text); } }
+.popup-notification-checkbox, #password-notification-visibilityToggle { appearance: none !important; margin: 0 !important; padding: 0 !important; min-height: 24px; color: inherit; }
+checkbox > .checkbox-check { appearance: none !important; width: var(--check-size) !important; height: var(--check-size) !important; margin: 0 9px 0 0 !important; border: 0 !important; border-radius: var(--radius-tile) !important; background: var(--color-groove) center / var(--check-icon) no-repeat !important; }
+checkbox[checked] > .checkbox-check { background-color: var(--color-ink) !important; background-image: url(chrome://porcelain-shared/content/icons/check.svg) !important; -moz-context-properties: fill, fill-opacity; fill: var(--color-ink-text); }
+checkbox:focus-visible > .checkbox-check { outline: 0 !important; box-shadow: 0 0 0 var(--control-ring-width) var(--color-ring); } .checkbox-label { opacity: 1 !important; margin: 0 !important; }
+moz-button-group.panel-footer { display: flex !important; justify-content: flex-end !important; gap: 9px !important; margin: 0 !important; padding: 15px 18px 18px !important; background: none !important; border: 0 !important; }
+.panel-footer moz-button { flex: none !important; width: auto !important; margin: 0 !important; --button-min-height: var(--button-height); --focus-outline: 0; &::part(chevron-button) { display: none; } }
+.panel-footer moz-button::part(button) { min-height: var(--button-height) !important; min-width: 0 !important; padding: 0 15px !important; margin: 0; border: 0 !important; border-radius: var(--radius-control) !important; font: 500 var(--font-interface) "Red Hat Display" !important; background: var(--slab) !important; color: var(--color-text) !important; box-shadow: var(--slab-edge); transition: box-shadow var(--motion-hover-out) var(--ease); }
+.panel-footer moz-button::part(button):hover { box-shadow: var(--slab-edge), var(--glow-around); }
+.panel-footer moz-button[type="primary"]::part(button) { background: var(--main) !important; color: var(--color-main-text) !important; box-shadow: var(--main-edge); }
+.panel-footer moz-button[type="primary"]::part(button):hover { box-shadow: var(--main-edge), var(--glow-around); }
+.login-doorhanger-field { display: block; margin: 0 0 9px !important; --input-text-background-color: var(--color-field); --input-border-color: transparent; --input-border-radius: var(--radius-control); --input-text-color: var(--color-text); --input-text-min-height: 30px; }
+#confirmation-hint { display: none !important; }
+
+/* Questions a page asks (alert, confirm, sign in) */
+.dialogBox { border-radius: var(--radius-dialog) !important; border: 0 !important; box-shadow: var(--over-shadow) !important; background: var(--color-solid) !important; } .dialogOverlay { background: transparent !important; }
+
+/* The bar over a site that was opened in spite of a warning. */
+notification-message { margin: 0 !important; border-radius: 0 !important; } notification-message button { min-height: 28px !important; border: 0 !important; border-radius: var(--radius-control) !important; background: var(--color-groove) !important; color: var(--color-text) !important; font-weight: 500 !important; }

@@ -1,0 +1,22 @@
+[Unit]
+Description=Keeps the browser ready, so that it opens at once
+PartOf=graphical-session.target
+After=graphical-session.target porcelain-shell.service
+# Give up after 3 crashes in 5 minutes. A click still opens the browser then, only slower.
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+# When it restarts itself (for a new video decoder), another program takes over from the first.
+ExitType=cgroup
+# Login first, then this.
+ExecStartPre=/usr/bin/sleep 4
+ExecStart=/usr/bin/porcelain-browser --silent
+ExecStop=/usr/bin/porcelain-browser --quit
+TimeoutStopSec=6
+Restart=on-failure
+RestartSec=5
+Slice=app.slice
+
+[Install]
+WantedBy=graphical-session.target

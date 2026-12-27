@@ -1,0 +1,8 @@
+@NAME@ is a changed version of Mozilla's web browser, under the Mozilla Public License 2.0 (LICENSE).
+It is not officially associated with Mozilla or its products. Firefox and Mozilla are trademarks of the
+Mozilla Foundation in the U.S. and other countries.
+
+The source code:
+  Mozilla's part   https://archive.mozilla.org/pub/firefox/releases/@FIREFOX@esr/source/
+  our changes      https://github.com/porcelain-os/liteweb
+Everyone else whose code is in it: type about:license into the address field.

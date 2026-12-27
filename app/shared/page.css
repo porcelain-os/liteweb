@@ -1,0 +1,18 @@
+/* The browser's own pages, on the window's glass: only how the kit's parts are put together. */
+:root { background: transparent; --grain-light: none; --grain-dark: none; --grain-size: auto; }
+html, body { height: 100%; } body { overflow: hidden; } main { height: 100%; } :root[data-solid] { background: var(--color-solid); }
+.favicon { width: 16px; height: 16px; flex: none; border-radius: 3px; object-fit: contain; }
+.page { height: 100%; } .page > .view > div { min-height: 100%; display: flex; flex-direction: column; align-items: center; padding: 24px 24px 36px; }
+.column { width: 100%; max-width: 680px; display: flex; flex-direction: column; gap: 6px; } .bar-row { display: flex; gap: 12px; align-items: center; } .bar-row .field { flex: 1; }
+.column .card > .row { min-height: var(--settings-fact-row-height); } .column .heading, .half .heading { padding: 0 var(--settings-card-inset); margin-top: 12px; }
+.when { width: 44px; text-align: right; flex: none; } .where { width: 170px; flex: none; } .ends { display: flex; justify-content: flex-end; gap: 9px; }
+.twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; width: 100%; max-width: 912px; } @media (max-width: 760px) { .twocol { grid-template-columns: 1fr; } } .half { display: flex; flex-direction: column; gap: 6px; } .half .card > .row { padding: 0 12px 0 18px; }
+.login { height: 100%; display: flex; } .listside { width: 264px; flex: none; display: flex; flex-direction: column; gap: 12px; padding: 12px; min-height: 0; } .listside .scroller { flex: 1; } .detail { flex: 1; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 12px; max-width: 560px; } .detail .card > .row { padding: 0 12px 0 18px; }
+.who { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; min-width: 0; } .value { display: flex; align-items: center; gap: 6px; min-width: 0; } .value .field { width: 240px; }
+.tile { width: 44px; height: 44px; flex: none; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: linear-gradient(150deg, var(--color-app-tile-start), var(--color-app-tile-end)); box-shadow: var(--edge) var(--color-app-tile-edge); overflow: hidden; } .tile img { width: 28px; height: 28px; border-radius: 6px; } .tile .letter { font-size: 18px; font-weight: 500; }
+.first { height: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 222px; } .favs { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; width: 100%; max-width: 660px; padding: 0 24px; }
+.favs > button { width: 78px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 12px; } .favs .words { max-width: 100%; } .favs .tile { transition: box-shadow var(--motion-hover-out) var(--ease); } .favs > button:is(:hover, :focus-visible) .tile { box-shadow: var(--edge) var(--color-app-tile-edge), var(--glow-around); transition-duration: var(--motion-hover-in); } .favs > button.held { opacity: .5; }
+.empty { height: 100%; display: flex; align-items: center; justify-content: center; padding-bottom: 60px; } .empty .state { gap: 6px; } .empty .ends { margin-top: 12px; } .empty .ends .button { margin: 0; } .empty .state > .words { white-space: normal; }
+/* Firefox asks which button was clicked, not which word in it. */ #ignore_warning_link > *, #goBackButton > * { pointer-events: none; }
+
+a { color: var(--color-accent); text-decoration: none; } a:hover { text-decoration: underline; }

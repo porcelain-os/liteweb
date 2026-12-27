@@ -1,0 +1,9 @@
+from drive import *
+sys.tracebacklimit = 0; desktop(); os.symlink(APP, "/usr/lib64/porcelain-browser"); sp.run(["cp", "/pb/work/root-aarch64/usr/bin/porcelain-browser", "/usr/bin/"]); os.makedirs("/tmp/h/.local/share/porcelain"); sp.run(["cp", "-a", "/pb/work/decoder", "/tmp/h/.local/share/porcelain/video-decoder"])
+W = lambda: [w["title"] for w in json.loads(sp.run(["niri", "msg", "-j", "windows"], capture_output=True, text=True).stdout)]
+sp.Popen(["dbus-daemon", "--session", "--address=unix:path=/tmp/run/bus", "--nofork"], stderr=sp.DEVNULL); os.environ["DBUS_SESSION_BUS_ADDRESS"] = "unix:path=/tmp/run/bus"; time.sleep(.3)
+b = Browser.__new__(Browser); b.p = sp.Popen(["porcelain-browser", "--silent", "--marionette", "--remote-allow-system-access"], stdout=open("/tmp/b.log", "w"), stderr=sp.STDOUT); b.again(); time.sleep(4); print("waiting:", W())
+sp.run(["porcelain-browser", "http://127.0.0.1:8000/"]); time.sleep(2); print("clicked:", W())
+h = b.cmd("WebDriver:GetWindowHandles"); h = h.get("value", h) if isinstance(h, dict) else h; b.cmd("WebDriver:SwitchToWindow", handle=h[-1]); t = time.time(); b.js("W.setTimeout(()=>ChromeUtils.importESModule('chrome://porcelain/content/Porcelain.sys.mjs').Decoder.restart(),300)"); b.s.settimeout(12); b.gone(); print("ended after", round(time.time() - t, 1), b.p.poll(), open("/tmp/b.log").read()[-600:]); b.again(); time.sleep(3); print("restarted:", W(), "same program:", b.p.poll() is None)
+b.inside("const v=document.createElement('video');v.muted=true;v.src='/h264.mp4';document.body.prepend(v);v.play();return 1"); time.sleep(2); print("plays:", b.inside("const v=document.querySelector('video');return [v.currentTime,v.videoWidth]"))
+print(sp.run("tr '\\0' '\\n' < /proc/%d/environ | grep LD_" % b.p.pid, shell=True, capture_output=True, text=True).stdout); b.quit()

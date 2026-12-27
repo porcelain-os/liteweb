@@ -1,0 +1,12 @@
+from drive import *
+sys.tracebacklimit = 0; desktop(); b = Browser(prefs={"porcelain.asked": True}.items()); time.sleep(1.5)
+b.js("P.page('settings');await wait(1500)"); names = b.js("return [...page().querySelectorAll('.toggle,[role=switch]')].map(e=>e.getAttribute('aria-label'))"); print(names)
+P_ = ["porcelain.block", "browser.search.suggest.enabled", "porcelain.sleep", "porcelain.ready", "privacy.sanitize.sanitizeOnShutdown", "signon.rememberSignons"]
+rd = "return %s.map(n=>Services.prefs.getBoolPref(n,false))" % json.dumps(P_); a = b.js(rd); b.js("for(const e of page().querySelectorAll('.toggle,[role=switch]'))e.click();await wait(600)"); c = b.js(rd); print({n: (x, y) for n, x, y in zip(P_, a, c)})
+b.js("for(const e of page().querySelectorAll('.toggle,[role=switch]'))e.click();await wait(600)"); print("and back:", b.js(rd) == a)
+b.js("await Services.logins.addLoginAsync(Object.assign(Cc['@mozilla.org/login-manager/loginInfo;1'].createInstance(Ci.nsILoginInfo),{}).constructor&&(()=>{const l=Cc['@mozilla.org/login-manager/loginInfo;1'].createInstance(Ci.nsILoginInfo);l.init('http://127.0.0.1:8000','http://127.0.0.1:8000',null,'emma','x','u','p');return l})())")
+print(b.js("P.page('passwords');await wait(900);return page().body.innerText")); b.shot("light-pass1")
+print(b.js("page().querySelector('.row.hot,.row')?.click();await wait(400);return [...page().querySelectorAll('button')].map(e=>e.getAttribute('aria-label')||e.textContent)"))
+print(b.js("const x=[...page().querySelectorAll('button')].find(e=>/delete|remove/i.test(e.getAttribute('aria-label')||e.textContent));x?.click();await wait(500);const y=[...page().querySelectorAll('.popup button,.dialog button')].find(e=>/delete|remove/i.test(e.textContent));y?.click();await wait(600);return [!!x,!!y,(await Services.logins.getAllLogins()).length]"))
+print(b.js("await open('https://www.itisatrap.org/firefox/its-a-trap.html');await wait(500);return B.selectedBrowser.documentURI.spec.slice(0,40)")); b.shot("light-danger"); b.cmd("Marionette:SetContext", value="content"); h = b.cmd("WebDriver:GetWindowHandles"); h = h.get("value", h) if isinstance(h, dict) else h; b.cmd("WebDriver:SwitchToWindow", handle=h[-1]); e = b.cmd("WebDriver:FindElement", using="css selector", value="#ignore_warning_link")["value"]; b.cmd("WebDriver:ElementClick", id=list(e.values())[0]); b.cmd("Marionette:SetContext", value="chrome"); print(b.js("await wait(2500);return [B.currentURI.spec,B.selectedBrowser.documentURI.spec.slice(0,50)]"))
+b.shot("light-anyway"); b.problems(); b.quit()

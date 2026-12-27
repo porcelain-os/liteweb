@@ -1,0 +1,16 @@
+/* The windows that Firefox draws itself, for printing and for a site's questions, in our colors. */
+@import url("chrome://porcelain-shared/content/their-tokens.css");
+:root {
+  --color-accent-primary: var(--color-accent) !important; --color-accent-primary-hover: var(--color-accent) !important; --color-accent-primary-active: var(--color-accent) !important; --color-accent-primary-selected: var(--color-accent) !important;
+  --focus-outline-color: var(--color-ring) !important; --link-color: var(--color-accent) !important; --link-color-hover: var(--color-accent) !important;
+  --background-color-canvas: var(--color-solid) !important; --background-color-box: var(--color-solid) !important; --text-color: var(--color-text) !important; --text-color-deemphasized: var(--color-secondary-text) !important;
+  --border-color: var(--color-line) !important; --border-color-deemphasized: var(--color-line) !important;
+  --button-background-color: var(--color-groove) !important; --button-background-color-hover: var(--color-groove) !important; --button-text-color: var(--color-text) !important; --button-text-color-hover: var(--color-text) !important;
+  --button-border-radius: var(--radius-control) !important; --border-radius-small: var(--radius-control) !important; --border-radius-medium: var(--radius-control) !important; --button-font-weight: 500 !important; --button-text-color-primary: var(--on-accent) !important; --button-text-color-primary-hover: var(--on-accent) !important; --button-text-color-selected: var(--on-accent) !important; --button-min-height: 28px !important; --button-padding: 0 14px !important; --on-accent: var(--color-solid);
+}
+:root, body { background: var(--color-solid) !important; color: var(--color-text) !important; font: 400 13px "Red Hat Display" !important; }
+h1, h2, .header { font-size: 16px !important; font-weight: 500 !important; } button, select, input { font: inherit !important; font-weight: 500 !important; }
+#open-dialog-link { display: none !important; }
+button, select { min-height: 28px !important; padding-block: 0 !important; }
+#preview-browser, .previewStack { background: var(--color-solid) !important; }
+#commonDialog { padding: 15px 18px 18px !important; } #titleText, #titleContainer { font-weight: 500 !important; } .dialog-button-box { margin-top: 15px !important; }

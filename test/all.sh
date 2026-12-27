@@ -1,0 +1,3 @@
+#!/bin/sh
+# Runs several tests at once: test/all.sh "look1 light" "look2 dark"...
+cd "$(dirname "$0")/.."; for t; do (test/run-in-box.sh $t > "work/log/$t" 2>&1) & done; wait; for t; do echo "== $t"; cat "work/log/$t"; done

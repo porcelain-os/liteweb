@@ -1,0 +1,17 @@
+[package]
+name = "porcelain-browser"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "pack"
+path = "src/main.rs"
+
+[[bin]]
+name = "porcelain-browser"
+path = "src/bin/porcelain-browser.rs"
+
+[profile.release]
+strip = true
+lto = true
+panic = "abort"

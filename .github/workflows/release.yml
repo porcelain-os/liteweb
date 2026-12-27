@@ -1,0 +1,139 @@
+---
+# Mozilla's security fixes, without anybody having to do something: this looks for a new Firefox of our
+# generation, packs it, tries it in the published Porcelain OS on both processors, and publishes it.
+# The system image takes the newest one of its series (v1.0-...) whenever it is built, every day at 10:05.
+# If anything doesn't fit or doesn't work, nothing is published and GitHub sends a mail.
+name: Release
+on:
+  schedule:
+    - cron: '20 3,9,15,21 * * *'  # 9:20 is in time for that day's image
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  look:
+    name: Look for a new Firefox
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      issues: write
+    outputs:
+      firefox: ${{ steps.look.outputs.firefox }}
+      tag: ${{ steps.look.outputs.tag }}
+      build: ${{ steps.look.outputs.build }}
+      publish: ${{ steps.look.outputs.publish }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+        run: |
+          new=$(./newest.sh); firefox=${new:-$(cat firefox)}; tag=v$(cat version)-$firefox
+          [[ $firefox =~ ^[0-9.]+$ && $tag =~ ^v[0-9.]+-[0-9.]+$ ]]
+          build=true; publish=false
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+            # It's out already. A change is still tried.
+            [ "$EVENT" != schedule ] || build=false
+          elif [ "$REF" = refs/heads/main ]; then publish=true; fi
+          printf '%s\n' "firefox=$firefox" "tag=$tag" "build=$build" "publish=$publish" | tee -a "$GITHUB_OUTPUT"
+
+      # Once a year. The old generation gets fixes for about three more months.
+      - name: Say so when Mozilla starts a new generation
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          next=$(./newest.sh next); [ -n "$next" ] || exit 0
+          title="Move to Firefox ${next%%.*}"
+          [ -n "$(gh issue list --state all --search "\"$title\" in:title" --json number --jq '.[].number')" ] ||
+            gh issue create --title "$title" --body "Mozilla has started a new generation, $next. The one we use gets security fixes for about three more months. Put the version into the file \`firefox\` and repair what doesn't fit any more."
+
+  build:
+    name: Pack and try (${{ matrix.cpu }})
+    needs: look
+    if: needs.look.outputs.build == 'true'
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        include:
+          - cpu: x86_64
+            runner: ubuntu-26.04
+          - cpu: aarch64
+            runner: ubuntu-26.04-arm
+    env:
+      CPU: ${{ matrix.cpu }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Get Firefox from Mozilla and check who signed it
+        env:
+          FIREFOX: ${{ needs.look.outputs.firefox }}
+        run: echo "$FIREFOX" > firefox; ./get.sh "$CPU"
+
+      - name: Pack
+        env:
+          GOOGLE_KEY: ${{ secrets.GOOGLE_KEY }}
+        run: |
+          rustup target add "$CPU-unknown-linux-musl"
+          cargo test --locked --release
+          ./run.sh "$CPU"
+          docker run --rm -v "$PWD:/pb" quay.io/fedora/fedora:45 sh -c \
+            'dnf5 -y -q install rpm-build systemd-rpm-macros && /pb/system/package.sh "$1"' - "$CPU"
+
+      - name: Try it in Porcelain OS
+        run: |
+          # Every tab is locked up in a room of its own, which Ubuntu doesn't let programs make.
+          sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0
+          docker build -q -t browser-box test
+          test/package.sh work/rpm/*."$CPU".rpm
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rpm-${{ matrix.cpu }}
+          path: work/rpm/*.rpm
+          retention-days: 7
+
+  publish:
+    name: Publish
+    needs: [look, build]
+    if: needs.look.outputs.publish == 'true'
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: rpm-*
+          merge-multiple: true
+          path: rpm
+
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          FIREFOX: ${{ needs.look.outputs.firefox }}
+          TAG: ${{ needs.look.outputs.tag }}
+        run: |
+          echo "$FIREFOX" > firefox
+          if ! git diff --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -qam "Firefox $FIREFOX"; git push -q origin HEAD:main
+          fi
+          cd rpm; [ "$(ls ./*.rpm | wc -l)" = 2 ]; sha256sum -- *.rpm > SHA256SUMS; cat SHA256SUMS
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$(git rev-parse HEAD)" --title "$TAG" \
+            --notes "Firefox $FIREFOX, packed as $(cat ../brand/name). What Mozilla fixed: https://www.mozilla.org/security/advisories/" ./*.rpm SHA256SUMS

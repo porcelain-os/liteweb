@@ -1,0 +1,45 @@
+/* © 2026 Porcelain OS. All rights reserved. See ASSETS-LICENSE.md. */
+/* How the design values make a surface: which colors become a face, a line, a light, a shadow.
+   Every value comes from tokens.css; this file has none of its own.
+
+   The idea: everything is a hyper-thin slab of glass. You see through its face, and one faint
+   line marks where it ends. What you press is flat, with a hairline of light inside that line
+   from the top left. What is on, or chosen first, is the same glass with a little more porcelain
+   in it. Small round things (dots, switches, the round button) flow like drops; the rest slides. */
+:root {
+  --slope: 150deg;
+}
+
+:root:not([data-mode="dark"]),
+[data-mode="light"] {
+  --glass-tint: var(--color-window-tint);
+  --glass-filter: blur(var(--window-glass-light-blur)) saturate(var(--window-glass-light-saturation));
+  --grain: var(--grain-light);
+  --over-filter: blur(var(--menu-glass-blur)) saturate(var(--menu-glass-light-saturation)) contrast(var(--menu-glass-light-contrast)) brightness(var(--menu-glass-light-brightness));
+  --edge: 0 0 0 1px;
+}
+[data-mode="dark"] {
+  --glass-tint: var(--color-window-tint);
+  --glass-filter: blur(var(--window-glass-dark-blur)) saturate(var(--window-glass-dark-saturation));
+  --grain: var(--grain-dark);
+  --over-filter: blur(var(--menu-glass-blur)) saturate(var(--menu-glass-dark-saturation)) contrast(var(--menu-glass-dark-contrast)) brightness(var(--menu-glass-dark-brightness));
+  /* In dark mode the line lies just inside the slab. */
+  --edge: inset 0 0 0 1px;
+}
+:root, [data-mode] {
+  --over-shadow: 0 0 0 1px var(--color-menu-edge), 0 var(--menu-glass-shadow-drop) var(--menu-glass-shadow-blur) var(--color-menu-shadow);
+  --card: linear-gradient(var(--slope), var(--color-card-start), var(--color-card-end));
+  --card-edge: var(--edge) var(--color-card-edge);
+  --slab: linear-gradient(var(--slope), var(--color-slab-start), var(--color-slab-end));
+  --slab-edge: var(--edge) var(--color-slab-edge);
+  --main: linear-gradient(var(--slope), var(--color-main-start), var(--color-main-end));
+  --main-edge: var(--edge) var(--color-main-edge);
+  --segment: linear-gradient(var(--slope), var(--color-segment-start), var(--color-segment-end));
+  --rim-light: linear-gradient(var(--slope), var(--color-rim-start), var(--color-rim-middle) calc(var(--glass-rim-middle) * 100%), var(--color-rim-end));
+  --main-rim-light: linear-gradient(var(--slope), var(--color-main-rim-start), var(--color-main-rim-middle) calc(var(--glass-rim-middle) * 100%), var(--color-main-rim-end));
+  --over-rim: linear-gradient(var(--slope), var(--color-menu-rim-start), var(--color-menu-rim-middle) calc(var(--glass-rim-middle) * 100%), var(--color-menu-rim-end));
+  --thumb-edge: 0 0 0 1px var(--color-thumb-edge);
+  --knob-edge: 0 0 0 1px var(--color-switch-knob-edge);
+  --groove-edge: inset 0 0 0 1px var(--color-groove-edge);
+  --field-edge: inset 0 0 0 1px var(--color-field-edge);
+}

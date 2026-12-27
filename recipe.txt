@@ -1,0 +1,152 @@
+# What Porcelain's browser leaves out of Mozilla's Firefox, and its defaults.
+#   file: a file beside the program (only: may be missing)    browser, toolkit: files inside the two archives
+#   keep: never cut this    addon: a built-in add-on    pref: a default setting
+
+# ---- Account, AI, statistics, sponsored content, trials, crash reports, Firefox's own updater and first page
+file crashreporter
+file firefox
+file firefox-bin.sig
+file firefox.sig
+file icons/updater.png
+file crashhelper
+file pingsender
+file updater
+file updater.ini
+file update-settings.ini
+file libmozinference.so
+file libonnxruntime.so only x86_64
+file fonts/TwemojiMozilla.ttf
+file distribution/distribution.ini
+file removed-files
+file precomplete
+file browser/chrome/icons
+addon newtab@mozilla.org
+addon ipp-activator@mozilla.com
+addon addons-search-detection@mozilla.com
+browser chrome/browser/builtin-addons/newtab/
+browser chrome/browser/builtin-addons/ipp-activator/
+browser chrome/browser/builtin-addons/search-detection/
+browser defaults/settings/main/ai-window-prompts.json
+
+# ---- Developer tools, except what every page load asks for
+browser chrome/devtools/
+browser defaults/preferences/debugger.js
+keep chrome/devtools/modules/devtools/client/jsonview/
+keep chrome/devtools/modules/devtools/shared/security/
+keep chrome/devtools/modules/devtools/shared/DevToolsInfaillibleUtils.sys.mjs
+pref devtools.policy.disabled true
+
+pref identity.fxaccounts.enabled false
+pref browser.ml.enable false
+pref browser.ml.chat.enabled false
+pref browser.ml.chat.menu false
+pref browser.ml.linkPreview.enabled false
+pref browser.tabs.groups.smart.enabled false
+pref browser.vpn_promo.enabled false
+pref browser.backup.enabled false
+pref browser.translations.enable false
+pref app.normandy.enabled false
+pref app.shield.optoutstudies.enabled false
+pref nimbus.rollouts.enabled false
+pref toolkit.telemetry.enabled false
+pref toolkit.telemetry.unified false
+pref toolkit.telemetry.archive.enabled false
+pref datareporting.healthreport.uploadEnabled false
+pref datareporting.policy.dataSubmissionEnabled false
+pref datareporting.usage.uploadEnabled false
+pref browser.aboutwelcome.enabled false
+pref browser.preonboarding.enabled false
+pref termsofuse.bypassNotification true
+pref browser.shell.checkDefaultBrowser false
+pref browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons false
+pref browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features false
+pref browser.newtabpage.activity-stream.feeds.system.topstories false
+pref browser.newtabpage.activity-stream.showSponsored false
+pref browser.newtabpage.activity-stream.showSponsoredTopSites false
+pref browser.topsites.contile.enabled false
+pref browser.topsites.useRemoteSetting false
+pref extensions.getAddons.showPane false
+pref extensions.htmlaboutaddons.recommendations.enabled false
+
+# ---- Ours: the first page, the window
+pref browser.startup.homepage "chrome://porcelain/content/new.html"
+pref browser.newtabpage.enabled false
+pref browser.newtab.preload false
+pref browser.tabs.inTitlebar 1
+pref browser.toolbars.bookmarks.visibility "never"
+pref browser.tabs.groups.enabled false
+pref browser.tabs.hoverPreview.enabled false
+pref browser.tabs.tabMinWidth 50
+pref browser.tabs.warnOnClose false
+pref browser.warnOnQuit false
+pref browser.tabs.tabmanager.enabled false
+pref browser.uiCustomization.state "{\"placements\":{\"widget-overflow-fixed-list\":[],\"unified-extensions-area\":[],\"nav-bar\":[\"urlbar-container\"],\"TabsToolbar\":[\"tabbrowser-tabs\"],\"PersonalToolbar\":[]},\"seen\":[],\"dirtyAreaCache\":[],\"currentVersion\":99,\"newElementCount\":0}"
+pref ui.key.menuAccessKeyFocuses false
+pref signon.firefoxRelay.feature "disabled"
+pref browser.download.alwaysOpenPanel false
+pref browser.download.autohideButton false
+pref reader.parse-on-load.enabled false
+pref media.videocontrols.picture-in-picture.video-toggle.enabled false
+
+# ---- The address: the best match, searches, favorites, history
+pref browser.urlbar.scotchBonnet.enableOverride false
+pref browser.urlbar.trustPanel.featureGate false
+pref browser.urlbar.trending.featureGate false
+pref browser.urlbar.richSuggestions.featureGate false
+pref browser.urlbar.quicksuggest.enabled false
+pref browser.urlbar.suggest.trending false
+pref browser.urlbar.suggest.engines false
+pref browser.urlbar.suggest.quickactions false
+pref browser.urlbar.suggest.topsites false
+pref browser.urlbar.suggest.remotetab false
+pref browser.urlbar.tipShownCount.searchTip_onboard 4
+pref browser.urlbar.tipShownCount.searchTip_redirect 4
+pref browser.urlbar.openintab false
+pref browser.urlbar.maxRichResults 6
+pref ui.key.menuAccessKey 0
+pref ui.textSelectAttentionBackground --color-accent
+pref findbar.highlightAll true
+pref ui.textHighlightBackground --color-selection on white
+pref ui.textHighlightForeground --color-text
+pref browser.urlbar.formatting.enabled false
+pref browser.search.visualSearch.featureGate false
+pref browser.search.separatePrivateDefault false
+
+# ---- Mozilla's names and logos, which only Mozilla's own Firefox may carry
+browser chrome/browser/content/branding/
+browser chrome/browser/content/browser/logos/
+browser chrome/browser/content/browser/assets/
+browser chrome/browser/content/browser/migration/brands/
+browser chrome/browser/content/browser/genai/assets/
+browser chrome/browser/content/browser/aboutRobots-icon.png
+browser chrome/browser/content/browser/static-robot.png
+keep chrome/browser/content/branding/aboutDialog.css
+
+# ---- Mozilla's keys for other companies' services are Mozilla's. BeaconDB finds places without one.
+pref geo.provider.network.url "https://api.beacondb.net/v1/geolocate"
+pref browser.region.network.url ""
+pref browser.region.update.enabled false
+pref browser.safebrowsing.downloads.remote.enabled false
+
+# ---- Ads and trackers: Firefox's blocker, written in Rust, with EasyList and EasyPrivacy
+pref privacy.trackingprotection.content.protection.enabled true
+
+# ---- Ours to read (Porcelain.sys.mjs)
+pref porcelain.block true
+pref porcelain.sleep true
+pref porcelain.ready true
+pref extensions.systemAddon.update.enabled false
+pref extensions.systemAddon.update.url ""
+pref media.gmp-manager.updateEnabled false
+pref porcelain.asked false
+
+# ---- A video without a decoder: our window asks (DecoderDoctorChild.sys.mjs)
+pref media.decoder-doctor.notifications-allowed "MediaPlatformDecoderNotFound,MediaUnsupportedLibavcodec,MediaCannotPlayNoDecoders,MediaDecodeError"
+pref media.decoder-doctor.decode-errors-allowed "NS_ERROR_DOM_MEDIA_METADATA_ERR"
+
+# ---- Memory and quiet
+pref dom.ipc.processPrelaunch.enabled false
+pref dom.ipc.keepProcessesAlive.privilegedabout 0
+pref dom.ipc.processCount.webIsolated 1
+pref browser.sessionhistory.max_total_viewers 2
+pref browser.tabs.unloadOnLowMemory true

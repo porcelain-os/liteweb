@@ -1,0 +1,24 @@
+[Desktop Entry]
+# Porcelain OS: the browser.
+Type=Application
+Exec=porcelain-browser %U
+Icon=porcelain-browser
+Terminal=false
+Categories=Network;WebBrowser;
+MimeType=text/html;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;x-scheme-handler/about;x-scheme-handler/unknown;
+StartupWMClass=porcelain-browser
+StartupNotify=true
+Keywords=browser;internet;web;www;site;page;search;google;edge;chrome;firefox;
+Actions=window;private;
+
+Name=@NAME@
+GenericName=Browser
+Comment=Websites
+
+[Desktop Action window]
+Name=New window
+Exec=porcelain-browser --new-window
+
+[Desktop Action private]
+Name=Private window
+Exec=porcelain-browser --private-window

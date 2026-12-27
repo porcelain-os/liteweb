@@ -1,0 +1,323 @@
+# Our look comes after all of Firefox's.
+@ browser chrome/browser/skin/classic/browser/browser.css
+<<<
+@import url("chrome://browser/skin/contextmenu.css");
+===
+@import url("chrome://browser/skin/contextmenu.css");
+@import url("chrome://porcelain/content/window-tokens.css");
+@import url("chrome://porcelain/content/window.css");
+>>>
+
+# Our own pages and the pages for errors are glass; websites never are.
+@ browser chrome/browser/content/browser/tabbrowser/tabbrowser.js
+<<<
+              AIWindow.isAIWindowContentPage(Services.io.newURI(firstURI))
+===
+              isGlassPage(firstURI)
+>>>
+<<<
+              AIWindow.isAIWindowActive(window) &&
+                AIWindow.isAIWindowContentPage(aLocation)
+            );
+          }
+===
+              isGlassPage(this._browser.documentURI?.spec) || isGlassPage(aLocation?.spec)
+            );
+          }
+>>>
+
+# The window starts at the size in the pictures, never maximized by itself.
+@ browser chrome/browser/content/browser/browser-init.js
+<<<
+      const TARGET_WIDTH = 1280;
+      const TARGET_HEIGHT = 1040;
+===
+      const TARGET_WIDTH = 1104;
+      const TARGET_HEIGHT = 680;
+>>>
+<<<
+        document.documentElement.setAttribute("sizemode", "maximized");
+===
+        document.documentElement.setAttribute("sizemode", "normal");
+>>>
+
+@ browser localization/en-US/browser/browser.ftl
+<<<
+  .placeholder = Search or enter address
+===
+  .placeholder = Search or address
+>>>
+<<<
+  .placeholder = Search with { $name } or enter address
+===
+  .placeholder = Search or address
+>>>
+
+# Firefox's own first page is cut; don't look for it.
+@ browser modules/AboutNewTab.sys.mjs
+<<<
+  async onBrowserReady() {
+===
+  async onBrowserReady() {
+    return;
+>>>
+
+# Questions from sites open under the shield.
+@ browser chrome/browser/content/browser/browser.js
+<<<
+        document.getElementById("trust-icon-container"),
+        gURLBar.querySelector
+===
+        document.getElementById("porcelain-field-left"),
+        document.getElementById("urlbar-container"),
+        gURLBar.querySelector
+>>>
+
+# The site's name stands on a line of its own under a question, as a name does that isn't in the text.
+@ browser chrome/en-US/locale/browser/browser.properties
+<<<
+contextMenuSearch=Search %1$S for “%2$S”
+===
+contextMenuSearch=Search for “%2$S”
+>>>
+<<<
+geolocation.shareWithSite4=Allow %S to access your location?
+===
+geolocation.shareWithSite4=Use your location?%S
+>>>
+<<<
+geolocation.remember=Remember this decision
+===
+geolocation.remember=Remember
+>>>
+<<<
+persistentStorage.allowWithSite2=Allow %S to store data in persistent storage?
+===
+persistentStorage.allowWithSite2=Keep its data on this computer?%S
+>>>
+<<<
+webNotifications.receiveFromSite3=Allow %S to send notifications?
+===
+webNotifications.receiveFromSite3=Show notifications?%S
+>>>
+<<<
+webNotifications.alwaysBlock=Always Block
+===
+webNotifications.alwaysBlock=Always block
+>>>
+<<<
+localhost.allowWithSite2=%S wants to access other apps and services on this device.
+===
+localhost.allowWithSite2=Reach other apps on this computer?%S
+>>>
+<<<
+localhost.remember2=Remember my choice for this site
+===
+localhost.remember2=Remember
+>>>
+<<<
+localNetwork.allowWithSite2=%S wants to access apps and services on devices connected to your local network.
+===
+localNetwork.allowWithSite2=Reach other devices in your network?%S
+>>>
+<<<
+localNetwork.remember2=Remember my choice for this site
+===
+localNetwork.remember2=Remember
+>>>
+
+@ browser localization/en-US/browser/webrtcIndicator.ftl
+<<<
+webrtc-allow-share-audio-capture = Allow { $origin } to listen to this tab’s audio?
+===
+webrtc-allow-share-audio-capture = Listen to this tab?{ $origin }
+>>>
+<<<
+webrtc-allow-share-camera = Allow { $origin } to use your camera?
+===
+webrtc-allow-share-camera = Use camera?{ $origin }
+>>>
+<<<
+webrtc-allow-share-microphone = Allow { $origin } to use your microphone?
+===
+webrtc-allow-share-microphone = Use microphone?{ $origin }
+>>>
+<<<
+webrtc-allow-share-screen = Allow { $origin } to see your screen?
+===
+webrtc-allow-share-screen = See your screen?{ $origin }
+>>>
+<<<
+webrtc-allow-share-speaker = Allow { $origin } to use other speakers?
+===
+webrtc-allow-share-speaker = Use other speakers?{ $origin }
+>>>
+<<<
+webrtc-allow-share-camera-and-microphone = Allow { $origin } to use your camera and microphone?
+===
+webrtc-allow-share-camera-and-microphone = Use camera and microphone?{ $origin }
+>>>
+<<<
+webrtc-remember-allow-checkbox = Remember this decision
+webrtc-remember-allow-checkbox-camera = Remember for all cameras
+webrtc-remember-allow-checkbox-microphone = Remember for all microphones
+webrtc-remember-allow-checkbox-camera-and-microphone = Remember for all cameras and microphones
+===
+webrtc-remember-allow-checkbox = Remember
+webrtc-remember-allow-checkbox-camera = Remember
+webrtc-remember-allow-checkbox-microphone = Remember
+webrtc-remember-allow-checkbox-camera-and-microphone = Remember
+>>>
+
+@ toolkit localization/en-US/toolkit/passwordmgr/passwordmgr.ftl
+<<<
+password-manager-save-password-message = Save password for { $host }?
+===
+password-manager-save-password-message = Save password?
+>>>
+<<<
+password-manager-update-password-message = Update password for { $host }?
+===
+password-manager-update-password-message = Update password?
+>>>
+
+@ browser localization/en-US/browser/browser.ftl
+<<<
+     *[other] { -brand-full-name } Private Browsing
+===
+     *[other] { -brand-full-name }
+>>>
+<<<
+browser-main-private-suffix-for-content = Private Browsing
+===
+browser-main-private-suffix-for-content = Private
+>>>
+
+@ browser chrome/browser/content/browser/tabbrowser/tabbrowser.js
+<<<
+      "chrome://browser/skin/privatebrowsing/favicon.svg",
+===
+      "chrome://porcelain-shared/content/icons/search.svg",
+>>>
+
+@ toolkit localization/en-US/toolkit/main-window/findbar.ftl
+<<<
+            [one] { $current } of { $total } match
+           *[other] { $current } of { $total } matches
+===
+           *[other] { $current } of { $total }
+>>>
+<<<
+            [one] More than { $limit } match
+           *[other] More than { $limit } matches
+===
+           *[other] Over { $limit }
+>>>
+
+@ toolkit chrome/toolkit/content/global/print.html
+<<<
+    <link rel="stylesheet" href="chrome://global/content/print.css" />
+===
+    <link rel="stylesheet" href="chrome://global/content/print.css" />
+    <link rel="stylesheet" href="chrome://porcelain-shared/content/theirs.css" />
+>>>
+
+@ toolkit chrome/toolkit/content/global/commonDialog.xhtml
+<<<
+      <html:link rel="localization" href="branding/brand.ftl" />
+===
+      <html:link rel="stylesheet" href="chrome://porcelain-shared/content/theirs.css" />
+      <html:link rel="localization" href="branding/brand.ftl" />
+>>>
+
+@ toolkit chrome/toolkit/content/global/elements/infobar.css
+<<<
+  --info-bar-background-color: light-dark(var(--color-white), rgb(66, 65, 77));
+  --info-bar-text-color: light-dark(var(--color-gray-100), var(--color-gray-0));
+  --message-bar-border-color: color-mix(in srgb, currentColor 9%, transparent);
+===
+  --info-bar-background-color: var(--color-solid);
+  --info-bar-text-color: var(--color-text);
+  --message-bar-border-color: transparent;
+  --message-bar-icon-color: var(--color-status-red);
+>>>
+<<<
+      background-image: linear-gradient(0deg, #9059ff 0%, #ff4aa2 52.08%, #ffbd4f 100%);
+===
+      display: none;
+>>>
+<<<
+    box-shadow: 0 1px 2px rgba(58, 57, 68, 0.1);
+===
+    box-shadow: 0 1px 0 var(--color-line);
+>>>
+
+@ browser chrome/en-US/locale/browser/browser.properties
+<<<
+safebrowsing.getMeOutOfHereButton.label=Get me out of here!
+===
+safebrowsing.getMeOutOfHereButton.label=Leave
+>>>
+<<<
+safebrowsing.deceptiveSite=Deceptive Site!
+===
+safebrowsing.deceptiveSite=Dangerous site
+>>>
+<<<
+safebrowsing.reportedAttackSite=Reported Attack Site!
+===
+safebrowsing.reportedAttackSite=Dangerous site
+>>>
+<<<
+safebrowsing.reportedUnwantedSite=Reported Unwanted Software Site!
+===
+safebrowsing.reportedUnwantedSite=Dangerous site
+>>>
+<<<
+safebrowsing.reportedHarmfulSite=Reported Harmful Site!
+===
+safebrowsing.reportedHarmfulSite=Dangerous site
+>>>
+<<<
+safebrowsing.notADeceptiveSiteButton.label=This isn’t a deceptive site…
+===
+safebrowsing.notADeceptiveSiteButton.label=Report a mistake
+>>>
+<<<
+safebrowsing.notAnAttackButton.label=This isn’t an attack site…
+===
+safebrowsing.notAnAttackButton.label=Report a mistake
+>>>
+
+# Keys that Mozilla got for Firefox, whatever they are. GOOGLE_KEY is ours, given while packing.
+@ toolkit modules/AppConstants.sys.mjs
+<<<
+  MOZ_GOOGLE_LOCATION_SERVICE_API_KEY: "<any>",
+===
+  MOZ_GOOGLE_LOCATION_SERVICE_API_KEY: "no-google-location-service-api-key",
+>>>
+<<<
+  MOZ_GOOGLE_SAFEBROWSING_API_KEY: "<any>",
+  MOZ_MOZILLA_API_KEY: "<any>",
+===
+  MOZ_GOOGLE_SAFEBROWSING_API_KEY: "@GOOGLE_KEY@",
+  MOZ_MOZILLA_API_KEY: "no-mozilla-api-key",
+>>>
+<<<
+  MOZ_APP_BASENAME: "Firefox",
+===
+  MOZ_APP_BASENAME: "@NAME@",
+>>>
+<<<
+  MOZ_APP_DISPLAYNAME_DO_NOT_USE: "Firefox",
+===
+  MOZ_APP_DISPLAYNAME_DO_NOT_USE: "@NAME@",
+>>>
+
+@ toolkit moz-src/browser/components/DesktopActorRegistry.sys.mjs
+<<<
+      observers: ["decoder-doctor-notification"],
+===
+      observers: ["decoder-doctor-notification"],
+      events: { error: { capture: true, mozSystemGroup: true, createActor: true } },
+>>>

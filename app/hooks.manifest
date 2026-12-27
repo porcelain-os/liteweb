@@ -1,0 +1,3 @@
+category browser-before-ui-startup chrome://porcelain/content/Porcelain.sys.mjs Porcelain.start
+category browser-window-domcontentloaded-before-tabbrowser chrome://porcelain/content/Porcelain.sys.mjs Porcelain.early
+category browser-window-domcontentloaded chrome://porcelain/content/Porcelain.sys.mjs Porcelain.window

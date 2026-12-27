@@ -1,0 +1,23 @@
+{
+  "policies": {
+    "DisableTelemetry": true,
+    "DisableAppUpdate": true,
+    "DisableFirefoxAccounts": true,
+    "DisableFirefoxStudies": true,
+    "DisablePocket": true,
+    "DisableFeedbackCommands": true,
+    "DontCheckDefaultBrowser": true,
+    "NoDefaultBookmarks": true,
+    "OverrideFirstRunPage": "",
+    "OverridePostUpdatePage": "",
+    "SkipTermsOfUse": true,
+    "UserMessaging": { "ExtensionRecommendations": false, "FeatureRecommendations": false, "UrlbarInterventions": false, "SkipOnboarding": true, "MoreFromMozilla": false, "FirefoxLabs": false },
+    "ExtensionSettings": { "*": { "installation_mode": "blocked" } },
+    "SearchEngines": {
+      "Add": [
+        { "Name": "Seznam", "URLTemplate": "https://search.seznam.cz/?q={searchTerms}", "SuggestURLTemplate": "https://suggest.seznam.cz/fulltext_ff?phrase={searchTerms}", "IconURL": "https://www.seznam.cz/favicon.ico" },
+        { "Name": "Startpage", "URLTemplate": "https://www.startpage.com/sp/search?query={searchTerms}", "SuggestURLTemplate": "https://www.startpage.com/osuggestions?q={searchTerms}", "IconURL": "https://www.startpage.com/favicon.ico" }
+      ]
+    }
+  }
+}

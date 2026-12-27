@@ -1,0 +1,113 @@
+@import url("native.css");
+/* The browser's window. Values: window-tokens.css, made from the design. Everything here only puts
+   Firefox's own parts into our rows. */
+@namespace html url("http://www.w3.org/1999/xhtml");
+@namespace xul url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");
+
+:root { --grain-light: none; --grain-dark: none; --grain-size: auto; --ease: var(--motion-glide); --glow: color-mix(in srgb, var(--color-glow) calc(var(--icon-glow-strength) * 100%), transparent); }
+:root[data-mode="light"] { color-scheme: light !important; } :root[data-mode="dark"] { color-scheme: dark !important; }
+
+/* ---- Glass: the window draws its tint, the desktop blurs what is behind it */
+:root { background: var(--glass-tint) !important; color: var(--color-text) !important; font: 400 var(--font-interface) "Red Hat Display", sans-serif !important; font-feature-settings: "tnum" !important; appearance: none !important; border: 0 !important; }
+:root[data-solid] { background: var(--color-solid) !important; }
+:root[data-mode][privatebrowsingmode] { background: color-mix(in srgb, var(--color-solid) 86%, transparent) !important; }
+body, #navigator-toolbox, #TabsToolbar, #nav-bar, #browser, #tabbrowser-tabbox, #tabbrowser-tabpanels, .browserContainer, .browserStack { background: transparent !important; border: 0 !important; outline: 0 !important; box-shadow: none !important; }
+#navigator-toolbox { color: var(--color-text) !important; }
+.browserStack > browser { background: transparent !important; }
+#porcelain-top { position: fixed; z-index: 2147483000; }
+.porcelain-popup { appearance: none; margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; outline: 0 !important; min-width: 0; max-width: none; color: inherit;
+  --panel-background: transparent; --panel-border-color: transparent; --panel-border-radius: 0px; --panel-padding: 0px; --panel-shadow: none; --panel-shadow-margin: 0px; --panel-width: auto; }
+.porcelain-popup::part(content) { background: transparent !important; border: 0 !important; box-shadow: none !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; overflow: visible !important; }
+
+:root[inFullscreen] #navigator-toolbox:not([style*="margin-top"]) { display: flex; }
+
+/* ---- Not ours */
+#toolbar-menubar, #PersonalToolbar, #sidebar-container, #sidebar-box, .sidebar-splitter, .titlebar-spacer, .titlebar-buttonbox-container, .private-browsing-indicator-with-label, .content-analysis-indicator, #ai-window-toggle, #alltabs-button, #new-tab-button, #firefox-view-button, #tabs-newtab-button, #vertical-tabs-newtab-button,
+#nav-bar > :not(#porcelain-left, #porcelain-right, #nav-bar-customization-target), #nav-bar-customization-target > :not(#urlbar-container), #taskbar-tabs-favicon, #nav-bar toolbartabstop, #sidebar-button, .tab-group-line, .tab-secondary-label, .tab-context-line, #drag-to-pin-promo-card,
+#trust-icon-container, #tracking-protection-icon-container, #identity-icon-box, #identity-permission-box, #page-action-buttons, .searchmode-switcher, #urlbar-label-box, .urlbar-go-button, .urlbar-revert-button-container, #remote-control-box, .urlbarView .search-one-offs, .urlbarView-results-divider, .urlbar-history-dropmarker { display: none !important; }
+
+/* ---- The tabs' row */
+#TabsToolbar { height: var(--file-toolbar-height) !important; min-height: 0 !important; padding: 0 var(--title-bar-right-padding) 0 12px !important; display: flex !important; align-items: center !important; gap: 6px; color: inherit !important; }
+#TabsToolbar > .toolbar-items { flex: 1; min-width: 0; align-items: center !important; height: auto !important; } #TabsToolbar-customization-target { min-width: 0; align-items: center; }
+#tabbrowser-tabs { --tab-min-height: var(--settings-segment-height) !important; flex: 0 1 calc(var(--tab-count, 1) * var(--tab-width) + 34px) !important; min-width: 0 !important; height: var(--settings-segment-height) !important; min-height: 0 !important; margin: 0 !important; padding: 0 2px !important; border: 0 !important; border-radius: var(--radius-control); background: var(--color-groove); box-shadow: var(--groove-edge); }
+#tabbrowser-arrowscrollbox { height: 100%; min-width: 0; flex: 1; } #tabbrowser-arrowscrollbox::part(scrollbox) { padding: 0 !important; } #tabbrowser-arrowscrollbox::part(scrollbutton-up), #tabbrowser-arrowscrollbox::part(scrollbutton-down), #tabbrowser-arrowscrollbox::part(overflow-start-indicator), #tabbrowser-arrowscrollbox::part(overflow-end-indicator) { display: none !important; }
+/* A tab that comes or goes. Firefox takes a closed one away when its max-width has finished. */
+.tabbrowser-tab { transition: max-width var(--motion-hover-in) var(--ease), min-width var(--motion-hover-in) var(--ease), opacity var(--motion-hover-in) !important; }
+.tabbrowser-tab:not([fadein]) { max-width: .1px !important; min-width: 0 !important; opacity: 0; }
+#tabbrowser-arrowscrollbox-periphery { align-items: center; padding-right: 0; } #porcelain-plus { margin: 0 !important; }
+#pinned-tabs-container:empty { display: none; }
+.tabbrowser-tab { height: 100% !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; color: var(--color-groove-text) !important; font-size: 13px; font-weight: 500; overflow: clip !important; flex: 1 1 var(--tab-width) !important; } .tabbrowser-tab[fadein] { max-width: var(--tab-width) !important; min-width: 60px !important; }
+.tab-stack { height: 100%; min-height: 0 !important; } .tab-background { margin: 2px 0 !important; min-height: 0 !important; border-radius: var(--radius-control) !important; outline: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+.tab-background::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--slab); box-shadow: var(--slab-edge); opacity: 0; transition: opacity var(--motion-hover-out) var(--ease); }
+.tab-background { position: relative; overflow: visible !important; } .tabbrowser-tab[visuallyselected] .tab-background::before { opacity: 1; transition-duration: var(--motion-hover-in); }
+.tab-content { height: 100%; padding: 0 4px 0 9px !important; gap: 7px; min-height: 0 !important; } .tabbrowser-tab:is([visuallyselected], :hover) { color: var(--color-text) !important; }
+.tab-icon-stack { margin: 0 !important; flex: none; } .tab-icon-image, .tab-throbber, .tab-icon-pending { width: 16px !important; height: 16px !important; margin: 0 !important; border-radius: 3px; -moz-context-properties: fill, fill-opacity, stroke; fill: currentColor; }
+.tab-label-container { height: 100% !important; mask-image: none !important; } .tab-label { line-height: var(--settings-segment-height) !important; margin: 0 !important; } .tab-text { text-overflow: ellipsis; }
+.tab-close-button { appearance: none; width: 20px !important; height: 20px !important; padding: 4px !important; margin: 0 !important; border-radius: 0 !important; background: none !important; outline: 0 !important; color: inherit !important; opacity: 0; display: flex !important; list-style-image: url(chrome://porcelain-shared/content/icons/x.svg) !important; -moz-context-properties: fill, fill-opacity; fill: currentColor !important; transition: opacity var(--motion-hover-out) var(--ease), filter var(--motion-hover-out) var(--ease); }
+.tabbrowser-tab:is(:hover, [visuallyselected]) .tab-close-button { opacity: 1; } .tab-close-button:hover { filter: drop-shadow(0 0 3px var(--glow)); }
+.tabbrowser-tab[pending] .tab-icon-image { opacity: .45; }
+.tabbrowser-tab:not([busy]) .tab-icon-image:not([src]) { display: block !important; content: url(chrome://porcelain-shared/content/icons/globe.svg); fill-opacity: 1; }
+.tabbrowser-tab[pinned] { flex: 0 0 34px !important; min-width: 34px !important; } .tabbrowser-tab[pinned] .tab-close-button { display: none !important; }
+.tab-audio-button { --button-size-icon-small: 20px; margin: 0 !important; }
+.tab-loading-burst { display: none !important; }
+:root[porcelain-many] #tabbrowser-tabs { flex: 1 1 auto !important; }
+:root[porcelain-many] #tabbrowser-arrowscrollbox { flex: 1; }
+:root[porcelain-many] .tabbrowser-tab:not([visuallyselected]) { min-width: 26px !important; flex: 1 1 0 !important; } :root[porcelain-many] .tabbrowser-tab:not([visuallyselected]) :is(.tab-label-container, .tab-close-button) { display: none !important; } :root[porcelain-many] .tabbrowser-tab:not([visuallyselected]) .tab-content { padding: 0 !important; justify-content: center; }
+:root[porcelain-many] .tabbrowser-tab[visuallyselected] { flex: 0 0 158px !important; }
+:root:not([porcelain-many]) #porcelain-all { display: none !important; }
+
+/* ---- The address row */
+#nav-bar { height: var(--file-toolbar-height) !important; min-height: 0 !important; margin: -3px 0 0 !important; padding: 0 12px !important; display: flex !important; align-items: center !important; gap: 6px; color: inherit !important; }
+#nav-bar-customization-target { flex: 1; min-width: 0; height: 100%; }
+#urlbar-container { flex: 1; margin: 0 !important; padding: 0 !important; height: var(--menu-field-height) !important; min-height: 0 !important; align-self: center; position: relative; }
+#urlbar { --urlbar-margin-inline: 0px !important; --urlbar-margin-block-start-breakout: 0px !important; --urlbar-height: var(--menu-field-height) !important; --urlbar-min-height: var(--menu-field-height) !important; --urlbar-container-height: var(--menu-field-height) !important; min-height: 0 !important; height: var(--menu-field-height) !important; margin: 0 !important; color: var(--color-text) !important; font-size: var(--font-interface) !important; }
+.urlbar-background { inset: 0 !important; margin: 0 !important; border: 0 !important; outline: 0 !important; border-radius: var(--radius-control) !important; background: var(--color-field) !important; box-shadow: var(--field-edge), 0 0 0 0 transparent !important; transition: box-shadow var(--motion-hover-out) var(--ease); }
+#urlbar[focused] > .urlbar-background { box-shadow: var(--field-edge), 0 0 0 var(--control-ring-width) var(--color-ring) !important; }
+.urlbar-input-container { height: var(--menu-field-height) !important; padding: 0 4px !important; border: 0 !important; border-radius: var(--radius-control) !important; background: none !important; position: relative; overflow: visible !important; }
+#urlbar-input { height: 100%; font: inherit; padding: 0 8px !important; caret-color: var(--color-accent); mask-image: none !important; } #urlbar-input::placeholder { color: var(--color-secondary-text) !important; opacity: 1 !important; } #urlbar-scheme { display: none !important; }
+#urlbar ::selection { background: var(--color-selection); color: inherit; }
+/* At rest only the site's name, in the middle. */
+#porcelain-host { position: absolute; inset: 0 72px; display: none; align-items: center; justify-content: center; pointer-events: none; white-space: nowrap; overflow: hidden; }
+#urlbar:not([focused], [usertyping]) #porcelain-host { display: flex; } #urlbar:not([focused], [usertyping]) #urlbar-input:not(:placeholder-shown) { color: transparent !important; } #urlbar:not([focused]) #urlbar-input:placeholder-shown { text-align: center; }
+:root[porcelain-blank] :is(#porcelain-field-left, #porcelain-field-right), #urlbar:is([focused], [usertyping]) :is(#porcelain-field-left, #porcelain-field-right), :root:not([porcelain-web]) :is(#porcelain-field-left, #porcelain-field-right) { display: none !important; }
+#identity-box { background: none !important; padding: 0 !important; margin: 0 !important; } #urlbar[focused] #identity-box { display: none !important; }
+
+/* On the first page the address waits in the middle of the page. */
+:root[porcelain-first] #urlbar { position: fixed !important; top: calc(2 * var(--file-toolbar-height) - 3px + 150px) !important; left: calc(50vw - 240px) !important; width: 480px !important; height: 36px !important; --menu-field-height: 36px; }
+:root[porcelain-first] #urlbar-input { padding: 0 6px 0 10px !important; } :root[porcelain-first] #urlbar:not([focused]) #urlbar-input:placeholder-shown { text-align: start; }
+:root[porcelain-first] .urlbar-input-container { padding: 0 14px !important; }
+:root[porcelain-first] .urlbar-input-container::before { content: url(chrome://porcelain-shared/content/icons/search.svg); -moz-context-properties: fill, fill-opacity; fill: var(--color-secondary-text); height: 16px; order: -1; line-height: 0; }
+
+/* ---- Suggestions and Find lie inside the window, where Firefox can't blur: they are solid. */
+.urlbarView { position: absolute !important; top: calc(100% + 6px) !important; left: 0 !important; width: 100% !important; margin: 0 !important; padding: 6px !important; border: 0 !important; border-radius: var(--radius-card); isolation: isolate; color: var(--color-text) !important; overflow: visible !important; }
+.urlbarView::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--color-solid); box-shadow: var(--over-shadow); }
+.urlbarView-body-outer, .urlbarView-body-inner, .urlbarView-results { margin: 0 !important; padding: 0 !important; border: 0 !important; } .urlbarView-row { padding: 0 !important; margin: 0 !important; border-radius: var(--radius-row) !important; background: none !important; color: inherit !important; transition: background-color var(--motion-hover-out) var(--ease); } .urlbarView-row[selected] { background: var(--color-chosen) !important; } .urlbarView-group-label, .urlbarView-row::before { display: none !important; }
+.urlbarView-row-inner { min-height: 33px !important; padding: 0 12px !important; border-radius: var(--radius-row) !important; background: none !important; align-items: center !important; gap: 0; color: inherit !important; }
+.urlbarView-row:is(:hover, [selected]) .urlbarView-title { text-shadow: 0 0 8px var(--glow), 0 0 4px var(--glow); } .urlbarView-row[selected] .urlbarView-row-inner { background: none !important; }
+.urlbarView-row[type="search"] .urlbarView-favicon { content: url(chrome://porcelain-shared/content/icons/search.svg) !important; }
+.urlbarView-favicon { width: 16px !important; height: 16px !important; margin-inline-end: 12px !important; padding: 0 !important; -moz-context-properties: fill, fill-opacity; fill: var(--color-secondary-text) !important; } .urlbarView-type-icon, .urlbarView-tail-prefix { display: none !important; }
+.urlbarView-title-separator, .urlbarView-action { color: var(--color-secondary-text) !important; } .urlbarView-url { color: var(--color-secondary-text) !important; font-size: var(--font-small) !important; } .urlbarView-title { font-weight: 500; } .urlbarView-title strong { font-weight: 400 !important; } .urlbarView-row[type="search"]:not([has-url]) .urlbarView-title-separator, .urlbarView-row[type="search"] .urlbarView-action { display: none !important; }
+.urlbarView-button { display: none !important; }
+
+/* ---- The page */
+#browser { margin: 0 !important; padding: 0 !important; } .browserContainer { overflow: visible !important; }
+#statuspanel-label { appearance: none; background: var(--color-solid) !important; color: var(--color-secondary-text) !important; border: 0 !important; border-radius: 0 var(--radius-row) 0 0 !important; padding: 5px 12px !important; font-size: var(--font-small); box-shadow: 0 0 0 1px var(--color-line) !important; }
+
+/* ---- Find: a small bar over the page's top right corner */
+findbar { position: absolute !important; z-index: 5; top: 12px; right: 12px; width: 360px; margin: 0 !important; padding: 6px !important; border: 0 !important; border-radius: var(--radius-card); background: none !important; isolation: isolate; color: var(--color-text) !important; overflow: visible !important; }
+findbar[hidden] { display: none !important; } findbar::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--color-solid); box-shadow: var(--over-shadow); }
+.findbar-container, .findbar-container > * , .findbar-textbox { overflow: visible !important; } .findbar-container { flex: 1; min-width: 0; height: auto !important; padding: 0 !important; gap: 0; display: flex; align-items: center; } .findbar-container > :is(checkbox, .findbar-find-status, .findbar-label:not(.found-matches), .find-status-icon) { display: none !important; }
+.findbar-textbox { background: url(chrome://porcelain-shared/content/icons/search.svg) 9px center / 14px no-repeat var(--color-field) !important; -moz-context-properties: fill, fill-opacity; fill: var(--color-secondary-text); flex: none; width: 244px !important; min-width: 0 !important; height: var(--menu-field-height) !important; margin: 0 6px 0 0 !important; padding: 0 66px 0 30px !important; border: 0 !important; outline: 0 !important; border-radius: var(--radius-control) !important; box-shadow: var(--field-edge) !important; color: inherit !important; font: inherit; } .findbar-textbox:focus { box-shadow: var(--field-edge), 0 0 0 var(--control-ring-width) var(--color-ring) !important; }
+.findbar-container { position: relative; flex: none !important; width: 292px !important; } .findbar-container > hbox { flex: 1; min-width: 0; align-items: center; } .findbar-closebutton { position: absolute !important; right: 6px; top: 7px; } .found-matches { position: absolute; left: 186px; margin: 0 !important; pointer-events: none; white-space: nowrap; font-weight: 400 !important; color: var(--color-secondary-text) !important; font-size: var(--font-small); }
+.findbar-find-previous, .findbar-find-next, .findbar-closebutton { appearance: none !important; order: 2; width: 28px !important; height: 28px !important; min-width: 0 !important; margin: 0 !important; padding: 6px !important; border: 0 !important; background: none !important; -moz-context-properties: fill, fill-opacity; fill: var(--color-text) !important; border-radius: 0 !important; }
+.findbar-find-previous { list-style-image: url(chrome://porcelain-shared/content/icons/chevron-up.svg) !important; } .findbar-find-next { list-style-image: url(chrome://porcelain-shared/content/icons/chevron-down.svg) !important; } .findbar-closebutton { list-style-image: url(chrome://porcelain-shared/content/icons/x.svg) !important; }
+:is(.findbar-find-previous, .findbar-find-next, .findbar-closebutton):hover { filter: drop-shadow(0 0 3px var(--glow)); } .findbar-find-previous[disabled], .findbar-find-next[disabled] { opacity: var(--control-disabled); }
+
+/* A question's own sign, next to the shield, while it waits for an answer. */
+#notification-popup-box { background: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; } #notification-popup-box > image, .notification-anchor-icon { width: 28px !important; height: 28px !important; padding: 6px !important; margin: 0 !important; background: none !important; border-radius: 0 !important; fill: var(--color-text) !important; fill-opacity: 1 !important; }
+#webRTC-shareDevices-notification-icon, #webRTC-sharingDevices-notification-icon { list-style-image: url(chrome://porcelain-shared/content/icons/video.svg) !important; }
+#webRTC-shareMicrophone-notification-icon, #webRTC-sharingMicrophone-notification-icon { list-style-image: url(chrome://porcelain-shared/content/icons/mic.svg) !important; }
+#geo-notification-icon { list-style-image: url(chrome://porcelain-shared/content/icons/map-pin.svg) !important; }
+#web-notifications-notification-icon { list-style-image: url(chrome://porcelain-shared/content/icons/bell.svg) !important; }
+#password-notification-icon { list-style-image: url(chrome://porcelain-shared/content/icons/key.svg) !important; }
+#webRTC-shareScreen-notification-icon, #webRTC-sharingScreen-notification-icon { list-style-image: url(chrome://porcelain-shared/content/icons/monitor.svg) !important; }
