@@ -72,6 +72,10 @@ body, #navigator-toolbox, #TabsToolbar, #nav-bar, #browser, #tabbrowser-tabbox, 
 :root[porcelain-blank] :is(#porcelain-field-left, #porcelain-field-right), #urlbar:is([focused], [usertyping]) :is(#porcelain-field-left, #porcelain-field-right), :root:not([porcelain-web]) :is(#porcelain-field-left, #porcelain-field-right) { display: none !important; }
 #identity-box { background: none !important; padding: 0 !important; margin: 0 !important; } #urlbar[focused] #identity-box { display: none !important; }
 
+/* Firefox measures the field's row and gives it that width with a script, which is one frame late while the window changes its size. */
+#urlbar-container { anchor-name: --porcelain-row; }
+:root:not([porcelain-first]) #urlbar[breakout] { position-anchor: --porcelain-row; left: anchor(left) !important; width: anchor-size(width) !important; }
+
 /* On the first page the address waits in the middle of the page. */
 :root[porcelain-first] #urlbar { position: fixed !important; top: calc(2 * var(--file-toolbar-height) - 3px + 150px) !important; left: calc(50vw - 240px) !important; width: 480px !important; height: 36px !important; --menu-field-height: 36px; }
 :root[porcelain-first] #urlbar-input { padding: 0 6px 0 10px !important; } :root[porcelain-first] #urlbar:not([focused]) #urlbar-input:placeholder-shown { text-align: start; }
