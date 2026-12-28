@@ -157,8 +157,14 @@ var P = (() => {
   const uri = () => gBrowser.selectedBrowser.currentURI;
   const ours = () => isInitialPage(uri());
   const starred = async () => { const u = uri().spec, b = /^https?:/.test(u) && await Porcelain.favorites.has(u); if (u !== uri().spec) return; star.classList.toggle("full", !!b); star.setAttribute("aria-label", b ? "Remove from favorites" : "Favorite"); };
+  const FIRST = [Porcelain.NEW, "about:privatebrowsing", "about:newtab", "about:home"];
+  // A new tab is at about:blank until its page is there. The address goes to its place at once, or it would jump.
+  const coming = new WeakSet(), addTab = gBrowser.addTab; let adding = null;
+  gBrowser.addTab = function (address, ...rest) { const before = adding; adding = String(address); try { return addTab.call(this, address, ...rest); } finally { adding = before; } };
+  gBrowser.tabContainer.addEventListener("TabOpen", (ev) => { if (FIRST.includes(adding)) coming.add(ev.target.linkedBrowser); });
   const show = () => {
-    const u = uri(), blank = ours(), first = [Porcelain.NEW, "about:privatebrowsing", "about:newtab", "about:home"].includes(u.spec);
+    const u = uri(), b = gBrowser.selectedBrowser; if (u.spec !== "about:blank") coming.delete(b);
+    const blank = ours(), first = FIRST.includes(u.spec) || coming.has(b);
     const web = /^https?:$/.test(u.scheme + ":"), wrong = /^about:(neterror|certerror|blocked|httpsonlyerror)/.test(gBrowser.selectedBrowser.documentURI?.spec || "");
     root.toggleAttribute("porcelain-first", first);
     root.toggleAttribute("porcelain-blank", blank); root.toggleAttribute("porcelain-web", web && !wrong);
