@@ -9,8 +9,21 @@ ChromeUtils.defineESModuleGetters(lazy, {
 
 const PAGES = "chrome://porcelain/content/";
 const NEW = PAGES + "new.html";
-const GLASS = [PAGES, "about:neterror", "about:certerror", "about:blocked", "about:privatebrowsing"];
+// Pages Firefox has for what ours do. The last tabs keep their name: Firefox puts them into that page.
+const INSTEAD = { preferences: "settings", settings: "settings", logins: "passwords", firefoxview: "history", home: "new", newtab: "new", welcome: "new", sessionrestore: "restore", welcomeback: "restore" };
+const GLASS = [PAGES, ...["neterror", "certerror", "blocked", "privatebrowsing", "tabcrashed", "restartrequired", "httpsonlyerror", ...Object.keys(INSTEAD)].map((n) => "about:" + n)];
 const pref = (n) => Services.prefs.getBoolPref(n, false);
+
+function instead(name, page) {
+  const about = {
+    QueryInterface: ChromeUtils.generateQI(["nsIAboutModule", "nsIFactory"]),
+    createInstance: (id) => about.QueryInterface(id),
+    getURIFlags: () => Ci.nsIAboutModule.ALLOW_SCRIPT | Ci.nsIAboutModule.HIDE_FROM_ABOUTABOUT,
+    getChromeURI: () => Services.io.newURI(`${PAGES}${page}.html`),
+    newChannel(uri, info) { const c = Services.io.newChannelFromURIWithLoadInfo(this.getChromeURI(), info); if (page === "restore") c.originalURI = uri; return c; },
+  };
+  Components.manager.QueryInterface(Ci.nsIComponentRegistrar).registerFactory(Services.uuid.generateUUID(), "about:" + name, "@mozilla.org/network/protocol/about;1?what=" + name, about);
+}
 
 export const Porcelain = {
   NEW,
@@ -24,9 +37,14 @@ export const Porcelain = {
     ChromeUtils.registerWindowActor("PorcelainError", {
       parent: { esModuleURI: PAGES + "ErrorParent.sys.mjs" },
       child: { esModuleURI: PAGES + "ErrorChild.sys.mjs", events: { DOMDocElementInserted: {}, PorcelainAsk: { wantUntrusted: true } } },
-      matches: ["about:neterror?*", "about:certerror?*", "about:blocked?*"], allFrames: true,
+      matches: ["neterror", "certerror", "blocked", "tabcrashed", "framecrashed", "restartrequired", "httpsonlyerror"].map((n) => `about:${n}*`), allFrames: true,
     });
     Facts.start();
+    for (const [name, page] of Object.entries(INSTEAD)) instead(name, page);
+    Colors.look();
+    // Those only an expert opens, by their address, stay Firefox's but get our colors.
+    const sheets = Cc["@mozilla.org/content/style-sheet-service;1"].getService(Ci.nsIStyleSheetService);
+    sheets.loadAndRegisterSheet(Services.io.newURI("chrome://porcelain-shared/content/theirs-pages.css"), sheets.USER_SHEET);
   },
 
   /** Before the window has tabs. */
@@ -34,7 +52,7 @@ export const Porcelain = {
     win.isGlassPage = (u) => typeof u === "string" && GLASS.some((g) => u.startsWith(g));
     // Its size must not become the size of the next window.
     if (Ready.opening) { const r = win.document.documentElement; r.setAttribute("title", Ready.TITLE); r.removeAttribute("persist"); }
-    win.gInitialPages.push(NEW, ...Object.values(Porcelain.pages));
+    win.gInitialPages.push(NEW, ...Object.values(Porcelain.pages), ...Object.keys(INSTEAD).map((n) => "about:" + n));
   },
   window(win) {
     if (Ready.opening) { win.gBrowser.updateTitlebar = () => {}; win.document.title = Ready.TITLE; } else Ready.used = true;
@@ -105,6 +123,23 @@ export const Ready = {
     if (pref("privacy.sanitize.sanitizeOnShutdown")) await ChromeUtils.importESModule("resource:///modules/Sanitizer.sys.mjs").Sanitizer.runSanitizeOnShutdown().catch(console.error);
   },
 };
+
+/** The accent the person chose in Porcelain's Settings, whose daemon works out every color that follows it. Over all the browser's own pages and windows, and never a website's. */
+export const Colors = {
+  last: "", sheet: null,
+  async look() {
+    let text = ""; try { text = await IOUtils.readUTF8(PathUtils.join(Services.env.get("XDG_RUNTIME_DIR"), "porcelain", "colors.json")); } catch {}
+    if (text === this.last) return; this.last = text;
+    const service = Cc["@mozilla.org/content/style-sheet-service;1"].getService(Ci.nsIStyleSheetService), before = this.sheet; this.sheet = null;
+    try {
+      const all = text ? JSON.parse(text) : null, set = (mode) => Object.entries(all[mode]).filter(([k, v]) => /^[a-z-]+$/.test(k) && /^rgb\([\d. /]+\)$/.test(v)).map(([k, v]) => `--color-${k}:${v}!important`).join(";");
+      if (all) this.sheet = Services.io.newURI("data:text/css," + encodeURIComponent(`@-moz-document regexp("(chrome|about):(?!blank|srcdoc).*") { :root:not([data-mode]), [data-mode="light"] { ${set("light")} } [data-mode="dark"] { ${set("dark")} } @media (prefers-color-scheme: dark) { :root:not([data-mode]) { ${set("dark")} } } }`));
+    } catch (e) { console.error("Colors", String(e)); }
+    if (this.sheet) service.loadAndRegisterSheet(this.sheet, service.USER_SHEET);
+    if (before) service.unregisterSheet(before, service.USER_SHEET);
+  },
+};
+Porcelain.Colors = Colors;
 
 /** What an error page wants to know. Kept ready in every process, so that it shows at once. */
 const Facts = {

@@ -199,7 +199,12 @@ fn main() -> Res<()> {
             for c in ["tokens.css", "look.css", "kit.css"] {
                 put(&mut es, format!("chrome/porcelain/shared/{c}"), no_fonts(&read(&format!("look/{c}"))?).into())
             }
-            put(&mut es, "chrome/porcelain/shared/their-tokens.css".into(), their_tokens(&look)?.into());
+            let theirs = their_tokens(&look)?;
+            let e = es.iter_mut().find(|e| e.name.ends_with("/theirs-pages.css")).ok_or("no theirs-pages.css")?;
+            let (before, after) = std::str::from_utf8(&e.data)?.split_once("/* THE DESIGN'S VALUES */\n").ok_or("no place for the values in theirs-pages.css")?;
+            let all = format!("{before}{theirs}{after}");
+            e.set(all.into());
+            put(&mut es, "chrome/porcelain/shared/their-tokens.css".into(), theirs.into());
             for c in ["icons.js", "liquid.js", "kit.js"] {
                 put(&mut es, format!("chrome/porcelain/shared/{c}"), read(&format!("look/{c}"))?.into())
             }

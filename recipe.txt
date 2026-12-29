@@ -144,6 +144,9 @@ pref porcelain.asked false
 pref media.decoder-doctor.notifications-allowed "MediaPlatformDecoderNotFound,MediaUnsupportedLibavcodec,MediaCannotPlayNoDecoders,MediaDecodeError"
 pref media.decoder-doctor.decode-errors-allowed "NS_ERROR_DOM_MEDIA_METADATA_ERR"
 
+# ---- Its own ending
+pref browser.sessionstore.max_resumed_crashes 2
+
 # ---- Memory and quiet
 pref dom.ipc.processPrelaunch.enabled false
 pref dom.ipc.keepProcessesAlive.privilegedabout 0
