@@ -62,6 +62,16 @@
     return;
 >>>
 
+# The last tabs come back by themselves, also the next day, when the computer lost its power for example. Only
+# when the browser ended badly three times in a row does it ask which ones (restore.js).
+@ browser modules/sessionstore/SessionStore.sys.mjs
+<<<
+      (aRecentCrashes > max_resumed_crashes ||
+        (sessionAge && sessionAge >= SIX_HOURS_IN_MS));
+===
+      aRecentCrashes > max_resumed_crashes;
+>>>
+
 # Questions from sites open under the shield.
 @ browser chrome/browser/content/browser/browser.js
 <<<

@@ -26,7 +26,19 @@ function certificate() {
   show("unlock", "Connection not secure", text, false, may && b("Open anyway", () => document.addCertException(true).then(again, console.error)), back());
 }
 const DANGER = { malwareBlocked: "may have harmful software", deceptiveBlocked: "may be trying to steal passwords", unwantedBlocked: "may have unwanted software", harmfulBlocked: "may have harmful downloads" };
-if (kind === "blocked") {
+const tell = (what) => RPMSendAsyncMessage(what, { sendReport: false, comments: "", includeURL: false, URL: "", autoSubmit: false, hasReport: false });
+if (kind === "tabcrashed") {
+  const name = q.get("d") || site, one = (n) => show("alert-circle", "This tab stopped", name, false, b("Close", () => tell("closeTab")), n > 1 && b("Open all again", () => tell("restoreAll")), b("Open again", () => tell("restoreTab"), { main: true }));
+  document.title = name || "Tab"; one(1);
+  RPMAddMessageListener("UpdateCount", ({ data }) => one(data.count)); document.dispatchEvent(new CustomEvent("AboutTabCrashedLoad", { bubbles: true })); tell("Load");
+} else if (kind === "framecrashed") show("alert-circle", "This part of the site stopped", site, false);
+else if (kind === "restartrequired") {
+  document.title = "Restart"; show("rotate-cw", "The browser was updated", "Your tabs come back after a restart", false, b("Restart", () => Services.startup.quit(Ci.nsIAppStartup.eRestart | Ci.nsIAppStartup.eAttemptQuit), { main: true }));
+} else if (kind === "httpsonlyerror") {
+  // A click meant for something else must not open it.
+  const open = b("Open anyway", () => document.reloadWithHttpsOnlyException(), { disabled: true }); setTimeout(() => { open.disabled = false; }, 1000);
+  show("unlock", "Connection not secure", `${site} has no secure connection. Others in the network could read and change what you see`, false, open, b("Go back", () => tell("goBack"), { main: true }));
+} else if (kind === "blocked") {
   // Firefox listens for these two names.
   show("alert-triangle", "Dangerous site", `${site} ${DANGER[code] || DANGER.deceptiveBlocked}`, true, q.get("o") === "1" && b("Open anyway", null, { id: "ignore_warning_link" }), b("Go back", null, { id: "goBackButton", main: true }));
   // Google's terms ask for this sentence, its link, and that nobody takes the list for certain.

@@ -1,0 +1,14 @@
+/* The pages an expert opens by their address, in our colors. Loaded over what each of them brings along, so nothing else may match: a website must never see any of this. */
+@-moz-document regexp("about:(about|addons|buildconfig|cache|certificate|checkerboard|compat|config|crashes|credits|debugging|downloads|license|logging|mozilla|memory|networking|policies|processes|profiles|protections|rights|serviceworkers|support|third-party|unloads|url-classifier|webrtc|windows-messages|glean|telemetry|inference)([?#/].*)?") {
+/* THE DESIGN'S VALUES */
+:root {
+  --color-accent-primary: var(--color-accent) !important; --color-accent-primary-hover: var(--color-accent) !important; --color-accent-primary-active: var(--color-accent) !important; --color-accent-primary-selected: var(--color-accent) !important;
+  --focus-outline-color: var(--color-ring) !important; --link-color: var(--color-accent) !important; --link-color-hover: var(--color-accent) !important;
+  --background-color-canvas: var(--color-solid) !important; --background-color-box: var(--color-solid) !important; --text-color: var(--color-text) !important; --text-color-deemphasized: var(--color-secondary-text) !important;
+  --border-color: var(--color-line) !important; --border-color-deemphasized: var(--color-line) !important;
+  --button-background-color: var(--color-groove) !important; --button-background-color-hover: var(--color-groove) !important; --button-text-color: var(--color-text) !important; --button-text-color-hover: var(--color-text) !important;
+  --button-border-radius: var(--radius-control) !important; --border-radius-small: var(--radius-tile) !important; --border-radius-medium: var(--radius-card) !important; --button-font-weight: 500 !important; --button-text-color-primary: var(--on-accent) !important; --button-text-color-primary-hover: var(--on-accent) !important; --button-text-color-selected: var(--on-accent) !important; --button-min-height: 28px !important; --button-padding: 0 14px !important; --on-accent: var(--color-solid);
+}
+:root, body { background: var(--color-solid) !important; color: var(--color-text) !important; font: 400 13px "Red Hat Display" !important; }
+h1, h2, .header { font-size: 16px !important; font-weight: 500 !important; } button, select, input { font: inherit !important; font-weight: 500 !important; }
+}

@@ -29,7 +29,7 @@ var P = (() => {
     const a = s.appearance || {}, on = !!(a.reduce_transparency ?? a["reduce-transparency"]);
     for (const e of [root, ...places]) e.toggleAttribute("data-solid", on);
   };
-  addEventListener("activate", solid); solid();
+  addEventListener("activate", () => { solid(); Porcelain.Colors.look(); }); solid();
 
   /** A closed-off corner of the window where the kit's styles rule. */
   const corner = (id) => {
