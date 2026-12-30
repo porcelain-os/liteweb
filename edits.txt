@@ -331,3 +331,18 @@ safebrowsing.notAnAttackButton.label=Report a mistake
       observers: ["decoder-doctor-notification"],
       events: { error: { capture: true, mozSystemGroup: true, createActor: true } },
 >>>
+
+# A download knows where it's from.
+@ toolkit modules/DownloadIntegration.sys.mjs
+<<<
+  async downloadDone(aDownload) {
+    try {
+===
+  async downloadDone(aDownload) {
+    try {
+      ChromeUtils.importESModule("chrome://porcelain/content/Origin.sys.mjs").Origin.note(aDownload);
+    } catch (ex) {
+      console.error(ex);
+    }
+    try {
+>>>
